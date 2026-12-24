@@ -9,7 +9,7 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 # Windows RT 常见问题（Surface 或联想）
 
-## 该值受安全引导策略保护
+## 该值受安全引导策略保护，无法进行修改或删除。
 
 不要再看任何让你启用测试模式或者运行 `testsigning on` 指令的教程了。那个过时了。
 
@@ -17,7 +17,7 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 有没有操作过一个黑底白字的界面，让你在 Decline 和 Accept and Install 里面选一个？
 
-请改用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具，Golden Keys 和 Yahallo 组合拳（`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走），然后再启用 UMCI Audit Mode。
+请改用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具（我的教程第 4 节），Golden Keys 和 Yahallo 组合拳（`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走），然后再启用 UMCI Audit Mode。
 
 这样，你就可以运行桌面应用了。
 
@@ -33,6 +33,33 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 从 U 盘启动，用“初始化电脑”，并选择“是，对驱动器重新分区”。
 
+## Windows 启动管理器 Windows 无法验证此文件的数字签名。
+
+## 恢复 你的电脑需要修复 Windows 无法验证此文件的数字签名。
+
+一般是启动 RT10 系统出现这个报错。先看一下是不是测试模式没打开，你需要从 U 盘启动，修改 BCD 文件打开测试模式。打开测试模式之后应该没这个报错。
+
+如果打不开测试模式，说明 Golden Keys 没有装上。没先装上 Golden Keys 就装 Yahallo 也会是这个报错。跟上面“该值受安全引导策略保护”是一样的解决流程，你可能需要清空内置存储并重装系统。
+
+但是：
+
+- 启动 RT10 系统一般需要打开测试模式
+- 打开测试模式需要 Golden Keys 和 Yahallo 装了任意一个
+- 装 Yahallo 需要先安装 Golden Keys
+- 装 Yahallo 之后卸载 Golden Keys 不会导致 Yahallo 被连带卸载
+- 你要明确手动卸载 Yahallo 才会导致 Yahallo 被卸载
+- 启动 RT10 系统需要卸载 Golden Keys
+- 在 Surface 2 上，启动 RT10 系统必须安装 Yahallo
+
+……真能把人绕死在里面。
+
+其实这有点混乱，一般来说都是一刀切（我的教程第 4 节），用 `Tegra_Jailbreak_USB_v1.6`，然后`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走（这样可以保持住 Yahallo），
+接着如果是 RT8.1 就进入 RT8.1 系统并打开 UMCI Audit Mode；如果是 RT10 就从 U 盘启动，然后打开测试模式，所有机型都适用这一套。
+
+但是有些机型其实可以不严格遵循所有步骤，而 Surface 2 则必须严格遵循流程，所以其他地方有些时候为了严谨，讲的有些混乱。
+
+如果实在懒得搞清楚，那就一律按照这个“三步走再开启一个模式”的方法一刀切就行。
+
 ## ProductPolicyEditor 无法打开，报错“此应用无法在你的电脑上运行”
 
 > ProductPolicyEditor 虽然是 exe 程序，但是它是 AnyCPU 的，不是 x86 的，可以在 Windows RT 上运行。
@@ -47,7 +74,7 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 但无论如何，请先照着 UP 主 Li_zip 在置顶评论里说的，先破解桌面应用限制（“越狱”），再来破解商店应用限制。
 
-同样，请使用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具，Golden Keys 和 Yahallo 组合拳（`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走），然后再启用 UMCI Audit Mode（这就是破解桌面应用限制）。
+同样，请使用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具（我的教程第 4 节），Golden Keys 和 Yahallo 组合拳（`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走），然后再启用 UMCI Audit Mode（这就是破解桌面应用限制）。
 
 这样，你才能打开 ProductPolicyEditor，这个玩意是一个桌面应用。
 
@@ -163,12 +190,28 @@ cer 文件里面只有公钥，按理说人家发个 cer 文件就行了，所�
 
 说明系统在启动引导阶段有问题，现在你只能从 U 盘开机了。
 
-具体原因就跟人发烧一样，或轻或重的原因都有可能，需要逐步排查。一般可能是：
+虽然一般只有 Surface 2 才容易这样，但还是建议所有的 Surface /联想机型都按照 Surface 2 的步骤操作，越狱破解步骤最彻底。
+
+当然选择对应镜像包的时候还是要你机型对应的包，不能一股脑选择 Surface 2 的。
+
+说回来，这个故障的具体原因就跟人发烧一样，或轻或重的原因都有可能，需要逐步排查。一般可能是：
 
 - 装了 RT10 系统，但是没开测试模式（RT10 系统一般来说都需要测试模式，RT8.1 可以不开），需要从 U 盘启动，改 BCD 启用测试模式。（如果你看的是 xnadevelop 发的视频教程，他做的教程有些地方是错的，照做就会无法开机，需要手动编辑 BCD）
 - 你现在装的是 RT10 系统，还安装了 Golden Keys（RT10 系统必须把 Golden Keys 去掉，才能启动，请使用 `Tegra_Jailbreak_USB_v1.6` 的 `Uninstall Golden Keys` 功能）
 - 不管你装啥系统，要是系统根本就没装好，那就会这样。（也可能你的 EFI 分区是 NTFS 文件系统，也会无法开机）（如果是 Lumia 2520，这种情况会卡死在 NOKIA logo，不会闪一下黑屏）
 - Surface 2 比较严苛，必须用 `Tegra_Jailbreak_USB_v1.6`，然后`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走，才能启动 RT10 系统。
+- [【史上最详细的SURFACE RT安装WINDOWS10视频教程】](https://www.bilibili.com/video/BV1iT4y1u7W4/?share_source=copy_web&vd_source=9936929ca54ad7d58b7c528f8cb20937) 
+- [【如何把您的Surface RT 从8.1刷机到RT10】](https://www.bilibili.com/video/BV17T411x73A/?share_source=copy_web&vd_source=9936929ca54ad7d58b7c528f8cb20937)
+- 上面这 2 个教程播放量很高，但是很多人都表示照着这 2 个教程刷废了。
+- 我都不知道为啥他的教程刷出来居然能正常开机，他那个教程在 Surface 2 上绝对会刷砖，如果是他所演示的 Surface RT 的话我不清楚，真不清楚，真得具体情况具体分析。
+- 当然不可否认，他的教程作为发布最早的教程，粗糙很多都可以理解，录制、编辑视频的精力成本也应理解，但真的太多人照着他的方法搞坏了。
+- 照着他的刷砖了的，建议都是参考我的教程第 4 节，用 `Tegra_Jailbreak_USB_v1.6` 三步走，然后再进入 U 盘上的恢复环境，打开测试模式。
+
+## 正在准备自动修复
+
+这个本质上和上面“闪一下品牌 logo 直接黑屏关机”是一样的，只不过没那么严重。但还是建议重装系统，挺不好排查的。
+
+它那个“自动修复”稍微严重一点的问题都修复不了。垃圾。
 
 ## 无法启动此程序，因为计算机中丢失 MSVCP140.DLL 。尝试重新安装该程序以解决此问题。
 
@@ -254,4 +297,3 @@ RT8.1 的话，可以在恢复环境（或 U 盘启动）的命令提示符里�
 刷不了。
 
 要不然你足够有钱，可以重新设计电路排布、UEFI 固件等等，给它换一个其他架构的 SoC 芯片。
-
