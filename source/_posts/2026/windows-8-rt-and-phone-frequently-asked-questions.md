@@ -17,7 +17,7 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 有没有操作过一个黑底白字的界面，让你在 Decline 和 Accept and Install 里面选一个？
 
-请改用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具，Golden Keys 和 Yahallo 组合拳，然后再启用 UMCI Audit Mode。
+请改用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具，Golden Keys 和 Yahallo 组合拳（`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走），然后再启用 UMCI Audit Mode。
 
 这样，你就可以运行桌面应用了。
 
@@ -25,7 +25,17 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 如果还遇到问题，就接着回到这篇文章，照着报错提示查找解决方法。
 
+如果你发现，你明明选择了 Accept and Install，电脑也黑屏重启了（没有立即报错 0xc000000d），但还是报错“该值受安全引导策略保护”，那你将需要清空内置存储并重装系统。
+
+用那种要你 diskpart 然后 clean 的教程，或者照着这个教程（有报错 0xc000000d 也看这个）：
+
+[【Windows RT 设备折腾教程 第2节 将创建好的系统安装进平板】](https://www.bilibili.com/video/BV1cz2eBmEK2/?share_source=copy_web&vd_source=9936929ca54ad7d58b7c528f8cb20937)
+
+从 U 盘启动，用“初始化电脑”，并选择“是，对驱动器重新分区”。
+
 ## ProductPolicyEditor 无法打开，报错“此应用无法在你的电脑上运行”
+
+> ProductPolicyEditor 虽然是 exe 程序，但是它是 AnyCPU 的，不是 x86 的，可以在 Windows RT 上运行。
 
 是不是[《在2024年为Windows8.x系列成功侧载第三方metro应用 复活你的Surface RT!》](https://www.bilibili.com/video/BV1XS421w7uX/)这个教程让你这么做的？
 
@@ -37,7 +47,7 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 但无论如何，请先照着 UP 主 Li_zip 在置顶评论里说的，先破解桌面应用限制（“越狱”），再来破解商店应用限制。
 
-同样，请使用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具，Golden Keys 和 Yahallo 组合拳，然后再启用 UMCI Audit Mode（这就是破解桌面应用限制）。
+同样，请使用 `Tegra_Jailbreak_USB_v1.6` 这一套越狱工具，Golden Keys 和 Yahallo 组合拳（`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走），然后再启用 UMCI Audit Mode（这就是破解桌面应用限制）。
 
 这样，你才能打开 ProductPolicyEditor，这个玩意是一个桌面应用。
 
@@ -91,6 +101,12 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 无论如何，先把刚装上这个打不开的卸载掉。
 
+你应该事先已经破解了商店应用侧载限制才对。要是没有的话，那无论什么签名的软件，即使能装上，装上也打不开。
+
+还是请先卸载，然后破解商店应用侧载限制，再来安装软件。
+
+如果你确定你已经破解了侧载限制，但装上还是这个报错，那么接下来看你的包是不是微软商店签名，是的话就不行。
+
 右键你刚才安装的 Appx 软件包，打开属性。
 
 点击上面的“数字签名”，看一下“嵌入式签名”，应该会有一个签名。
@@ -111,13 +127,13 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 那么你就得先把这个装上打不开的先卸载掉，然后让它变成“其他签名”，再把这个“其他签名”添加信任，再安装“其他签名”的软件，才能打开这个软件。
 
-对了，你应该事先已经破解了商店应用侧载限制才对。要是没有的话，那无论什么签名的软件，即使能装上，装上也打不开。
+而破解侧载限制则是允许“歪门邪道”安装的“其他签名”的软件可以打开。
 
-还是请先卸载，然后破解商店应用侧载限制，再来安装软件。
+如果是 Win10 系统，也可以试着打开“旁加载模式”。这样的话，应该不用重新签名，直接装上就能用。
 
 > Resign Tool 目前不能在 Windows RT 系统上运行。需要 x86/x64/ARM64 电脑。
 
-## 必须具有受信任的签名
+## 软件包必须具有受信任的签名。
 
 你现在这个软件包不知道为啥，当时那个人没有签名就发出来了，Windows 不能保证这个软件在发布之后没有被篡改或者投毒。
 
@@ -149,15 +165,93 @@ cer 文件里面只有公钥，按理说人家发个 cer 文件就行了，所�
 
 具体原因就跟人发烧一样，或轻或重的原因都有可能，需要逐步排查。一般可能是：
 
-- 没开测试模式（RT10 系统一般来说都需要测试模式，RT8.1 可以不开）
-- 装的是 RT10 系统，还安装了 Golden Keys（RT10 系统必须把 Golden Keys 去掉，才能启动，请使用 `Tegra_Jailbreak_USB_v1.6` 的 `Uninstall Golden Keys` 功能）
-- 不管你装啥系统，要是系统根本就没装好，那就会这样。（也可能你的 EFI 分区是 NTFS 文件系统）（如果是 Lumia 2520，这种情况会卡死在 NOKIA logo，不会闪一下黑屏）
-- Surface 2 比较严苛，必须 `Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走，才能启动 RT10 系统。
+- 装了 RT10 系统，但是没开测试模式（RT10 系统一般来说都需要测试模式，RT8.1 可以不开），需要从 U 盘启动，改 BCD 启用测试模式。（如果你看的是 xnadevelop 发的视频教程，他做的教程有些地方是错的，照做就会无法开机，需要手动编辑 BCD）
+- 你现在装的是 RT10 系统，还安装了 Golden Keys（RT10 系统必须把 Golden Keys 去掉，才能启动，请使用 `Tegra_Jailbreak_USB_v1.6` 的 `Uninstall Golden Keys` 功能）
+- 不管你装啥系统，要是系统根本就没装好，那就会这样。（也可能你的 EFI 分区是 NTFS 文件系统，也会无法开机）（如果是 Lumia 2520，这种情况会卡死在 NOKIA logo，不会闪一下黑屏）
+- Surface 2 比较严苛，必须用 `Tegra_Jailbreak_USB_v1.6`，然后`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走，才能启动 RT10 系统。
 
-## 无法启动此应用程序，因为计算机中缺少 MSVCP140.DLL
+## 无法启动此程序，因为计算机中丢失 MSVCP140.DLL 。尝试重新安装该程序以解决此问题。
 
-## 无法启动此应用程序，因为计算机中缺少 VCRUNTIME140.DLL
+## 无法启动此程序，因为计算机中丢失 VCRUNTIME140.DLL 。尝试重新安装该程序以解决此问题。
 
-## Rainmeter 报错代码 126
+## 无法启动此程序，因为计算机中丢失 UCRTBASE.DLL 。尝试重新安装该程序以解决此问题。
 
-请安装 Visual C++ Redistributable，或者手动补全这些 DLL 文件。
+## Rainmeter.dll load error 126
+
+缺少这些 DLL。一般来说，你可以试着安装 Visual C++ Redistributable。也就是我网盘里的 `vc_redist_arm_2015`。最好是把其他版本（2013 2012）都装上。
+
+## 安装 Visual C++ 2015 Redistributable 报错 0x80240017 - 未指定的错误
+
+一般只有 RT8.1 系统才会出现这个问题。
+
+可以试一下手动安装恢复电源按钮所需的 KB2919442 ，再安装 KB2919355（顺序不能错），再来安装 Visual C++ 2015 Redistributable。
+
+如果安装不上 KB2919355，那就只能手动补全所需的 DLL 文件了（我网盘里面有，下载下来可以直接扔进 system32 文件夹里面），或者重装一个补丁齐全的镜像：
+比如朱古力做的镜像，或者林檎打包好的 Windows Media Builder 生成出来的镜像。
+
+## Windows 无法验证此文件的数字签名。某软件或硬件最近有所更改，可能安装了签名错误或损毁的文件，或安装的软件是来路不明的恶意软件。
+
+RT10 不会报这个错，出现这个报错说明你没有完全破解桌面应用限制。
+
+有可能你根本就没破解而试图直接运行桌面应用，也可能你只打开了测试模式，而你想打开的桌面应用没有经过测试签名。
+
+右键看一下 exe 文件的属性，有没有“数字签名”这一栏？
+
+如果没有，那就是没有进行测试签名。你可以用 SignTool （打开是两个按钮 Sign File 什么的那个）将这个 exe 进行测试签名。
+右边那个“Sign Folder”（也可能只显示 Sign）则是签一整个文件夹。
+
+那个 SignTool 的 1.0.0.0 版本不好用，建议使用 1.1.1.0 或更新的版本。
+
+> SignTool 是 AnyCPU 的，可以在 Windows RT 上运行。
+
+不管怎么说，无论你是压根没破解还是只打开了测试模式，都还是建议用 `Tegra_Jailbreak_USB_v1.6`，然后`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走，再打开 UMCI Audit Mode，这样可以一劳永逸。
+
+## 此应用无法在你的电脑上运行。若要找到适用于这台电脑的应用，请打开 Windows 应用商店。
+
+如果你是打开 ProductPolicyEditor 遇到此报错，请看本文章另一个专指 ProductPolicyEditor 的章节。
+
+这个报错原因有好几种，一般是：
+
+- 你下的软件就不是 ARM 的，是 x86/x64/ARM64 的，不能在 Windows RT 上运行。
+- 你下的软件是只能在 Win10 上运行的，在 Win8.1 上不能用。 RT8.1 和 RT10 同理。
+- 你没有破解桌面应用限制。
+
+关于破解桌面应用限制，还是建议用 `Tegra_Jailbreak_USB_v1.6`，然后`Install Golden Keys` → `Install Yahallo` → `Uninstall Golden Keys` 三步走，再打开 UMCI Audit Mode。
+
+## 播放视频时，显示“你的应用程序需要更新。要继续使用此应用程序，请在 Windows 应用商店中获得最新的版本”。
+
+是有自己下载安装包然后手动更新的方法的，但你还需要找软件包。我网盘里倒是有。
+
+但是我们建议直接改用 Power Media Player 看视频，更好用。它以前叫 PowerDVD。
+
+## Power Media Player 怎么激活专业版？
+
+激活码 PDRFXRKC。 不能粘贴，只能手敲。
+
+## 无法获取价格，请稍后再试。
+
+商店已关停，所有游戏内购均已无法购买。水果忍者（切西瓜）的话，倒是可以替换存档文件修改街机模式和禅模式的试玩次数。[【Windows RT 设备折腾教程 第5节 破解系统的侧载和安装软件】 ](https://www.bilibili.com/video/BV1zWB6BkEmb)后半段讲了怎么替换。
+
+## 你需要权限才能执行此操作，你需要 TrustedInstaller 提供的权限才能对此文件进行更改
+
+注意，这里是“你需要权限”，不是“你需要提供管理员权限”。如果是“你需要提供管理员权限”，那么一般你可以点击“继续”按钮。
+
+将文件的所有者改为你自己（或者 Users 群组），然后再为自己（或者 Users 群组）赋予允许完全控制的权限。
+
+> 注意！千万不要对 WindowsApps 文件夹这么做！
+> 想要修改 WindowsApps 的权限的话，一定要格外小心，不敢这么简单粗暴！还是问问群友比较好！
+> 一旦一些特殊权限条项被不小心弄没了，那你这个 Win8 系统就相当于是废了！
+> 除了电脑设置和照相机、照片之外，所有的商店应用都将打开闪退！
+
+## Windows RT 系统没有 Windows Media Player 吗？
+
+确实被微软砍掉了。
+
+RT8.1 的话，可以在恢复环境（或 U 盘启动）的命令提示符里面打补丁装上 Media Player。这个就问问群友吧。
+
+## 怎么刷正常系统
+
+刷不了。
+
+要不然你足够有钱，可以重新设计电路排布、UEFI 固件等等，给它换一个其他架构的 SoC 芯片。
+
