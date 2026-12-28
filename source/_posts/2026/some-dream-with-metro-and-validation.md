@@ -1,7 +1,8 @@
 ---
 title: 几次我怀疑自己是在做梦的梦
 categories: [日常]
-author: bingtangxh
+article:
+  author: bingtangxh
 date: 2026-11-27 15:45:00
 updated: 2026-11-27 15:45:00
 description: 有时，梦境当中过于清醒，而且不是除了夏、秋、冬之外的那一种梦，于是自己在梦境里怀疑自己在做梦，并试图进行验证——然后必醒。

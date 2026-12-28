@@ -1,7 +1,8 @@
 ---
 title: 我的网站是怎么来的
 categories: [日常]
-author: bingtangxh
+article:
+  author: bingtangxh
 date: 2026-11-30 22:30:00
 updated: 2026-11-30 22:30:00
 description: 从那时起，我就想拥有一个属于自己的网站。2023 年的年底，这个愿望终于各种意义上的成真了。

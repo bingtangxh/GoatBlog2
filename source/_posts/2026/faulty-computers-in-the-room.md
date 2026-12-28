@@ -1,7 +1,8 @@
 ---
 title: 一个实验室里所有的电脑都开机蓝屏
 categories: [日常]
-author: bingtangxh
+article:
+  author: bingtangxh
 date: 2026-11-24 17:30:00
 updated: 2026-11-29 23:12:00
 description: 在实验室里打开一台废弃的电脑，发现蓝屏，然后尝试其他废弃电脑，结果发现每一台都蓝屏。不仅如此，修复问题后开机，发现里面还有蠕虫病毒。

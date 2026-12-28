@@ -1,7 +1,8 @@
 ---
 title: Windows 8、RT、Phone 常见问题
 categories: [常见问题]
-author: bingtangxh
+article:
+  author: bingtangxh
 date: 2026-12-23 22:17:00
 updated: 2026-12-23 22:17:00
 description: 编写与发布较早的教程可能反而在技术社区或社交平台当中占据了更靠前的搜索优先度，导致一些早已解决的问题却反复有人提问。
