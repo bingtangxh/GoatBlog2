@@ -3,18 +3,18 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 冰糖xh的草滩
+title: 冰糖XH的卷宗
 subtitle: 尽管我们的手中空无一物
-description: 这里是冰糖xh的技术类Blog，请多多指教
+description: 这里是冰糖XH的技术类Blog，请多多指教
 keywords:
-author: 冰糖xh
+author: 冰糖XH
 avatar: https://wsrv.nl/?url=github.com/bingtangxh.png
 language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://haruka.bingtangxh.moe
+url: https://cecilia.bingtangxh.moe
 permalink: :title/
 permalink_defaults:
 pretty_urls:
