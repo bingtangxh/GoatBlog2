@@ -18,6 +18,8 @@ description: Windows NT 在以前其实还有一层密码机制，但很少有�
 
 ## Windows 找不到文件 'syskey'。
 
+你可能已经兴冲冲地在 Windows 电脑上按下 Win + R 想要运行 syskey ，但是系统却报错没有 syskey 这个文件。
+
 先别急，KB4025993 微软官方说了，syskey 在 Windows 10 秋季创意者更新当中不可用。原因是这么说的：
 
 > 遗憾的是，syskey 加密密钥和 syskey.exe 的使用不再被视为安全。
