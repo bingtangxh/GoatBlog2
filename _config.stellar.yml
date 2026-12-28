@@ -9,6 +9,29 @@ leftbar:
     name: "{config.title}"
     tagline: "{config.subtitle}"
     href: /
+  # Arrays replace the theme's complete default menu.
+  menu:
+    - id: post
+      title: menu.blog
+      icon: default:documents
+      url: /
+    - id: categories
+      title: menu.categories
+      icon: default:category
+      url: /categories/
+    # Uncomment after adding tags: [Windows, ...] to an article.
+    # - id: tags
+    #   title: menu.tags
+    #   icon: default:hashtag
+    #   url: /tags/
+    - id: friends
+      title: menu.friends
+      icon: default:link
+      url: https://www.bingtangxh.moe/friendlink
+    - id: about
+      title: menu.about
+      icon: default:profile
+      url: https://cecilia.bingtangxh.moe/2025/about-me/
 
 article:
   style: tech
