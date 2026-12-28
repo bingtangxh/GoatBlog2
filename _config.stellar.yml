@@ -8,21 +8,13 @@ leftbar:
       variant: avatar
     name: "{config.title}"
     tagline: "{config.subtitle}"
-    href: "https://github.com/bingtangxh"
+    href: /
   # Arrays replace the theme's complete default menu.
   menu:
-    - id: home
-      title: menu.home
-      icon: custom:home
-      url: https://www.bingtangxh.moe/
     - id: post
       title: menu.blog
       icon: default:documents
       url: /
-    - id: gallery
-      title: menu.gallery
-      icon: default:gallery
-      url: https://windrise.bingtangxh.moe/
     - id: categories
       title: menu.categories
       icon: default:category
@@ -36,14 +28,22 @@ leftbar:
     #   title: menu.tags
     #   icon: default:hashtag
     #   url: /tags/
-    - id: friends
-      title: menu.friends
-      icon: default:link
-      url: https://www.bingtangxh.moe/friendlink
     - id: about
       title: menu.about
       icon: default:profile
       url: /2025/about-me/
+    - id: home
+      title: 主页
+      icon: custom:home
+      url: https://www.bingtangxh.moe/
+    - id: gallery
+      title: 相册
+      icon: chat:photos
+      url: https://windrise.bingtangxh.moe/
+    - id: friends
+      title: menu.friends
+      icon: default:link
+      url: https://www.bingtangxh.moe/friendlink
 
 article:
   style: tech
