@@ -21,7 +21,7 @@ leftbar:
       url: /categories/
     - id: archives
       title: menu.archives
-      icon: default:archives
+      icon: default:calendar
       url: /archives/
     # Uncomment after adding tags: [Windows, ...] to an article.
     # - id: tags
