@@ -8,13 +8,21 @@ leftbar:
       variant: avatar
     name: "{config.title}"
     tagline: "{config.subtitle}"
-    href: /
+    href: "https://github.com/bingtangxh"
   # Arrays replace the theme's complete default menu.
   menu:
+    - id: home
+      title: menu.home
+      icon: custom:home
+      url: https://www.bingtangxh.moe/
     - id: post
       title: menu.blog
       icon: default:documents
       url: /
+    - id: gallery
+      title: menu.gallery
+      icon: default:gallery
+      url: https://windrise.bingtangxh.moe/
     - id: categories
       title: menu.categories
       icon: default:category
