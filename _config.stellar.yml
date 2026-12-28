@@ -19,6 +19,10 @@ leftbar:
       title: menu.categories
       icon: default:category
       url: /categories/
+    - id: archives
+      title: menu.archives
+      icon: default:archive
+      url: /archives/
     # Uncomment after adding tags: [Windows, ...] to an article.
     # - id: tags
     #   title: menu.tags
@@ -31,7 +35,7 @@ leftbar:
     - id: about
       title: menu.about
       icon: default:profile
-      url: https://cecilia.bingtangxh.moe/2025/about-me/
+      url: /2025/about-me/
 
 article:
   style: tech
