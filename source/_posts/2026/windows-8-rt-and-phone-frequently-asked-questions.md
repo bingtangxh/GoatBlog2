@@ -10,6 +10,8 @@ description: 编写与发布较早的教程可能反而在技术社区或社交�
 
 # Windows RT 常见问题（Surface 或联想、桌面应用）
 
+下面提到的我的网盘就是这个网页点进去的第一个[Windows on ARM32 和 Windows RT 资源汇总](https://www.bingtangxh.moe/woa32)，这个页面也有其他的资源和教程集合。
+
 我最开始用的是 Surface RT，拿来装了 RT8.1 和 Fake8400 还有 Linux 系统。后来卖了。
 
 后来我使用 Surface 2，安装 RT8.1 和 RT10 还有 Linux 系统。后来也卖了。
