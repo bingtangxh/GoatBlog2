@@ -7,3 +7,4 @@ public/
 .deploy*/
 _multiconfig.yml
 .vscode/settings.json
+source/_data/caches/
